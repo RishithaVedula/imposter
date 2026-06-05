@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imposter Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Lobby -->
+    <div id="lobby" class="screen active">
+      <h1><span class="emoji">🕵️</span> IMPOSTER</h1>
+      <p class="subtitle">Find the fake among you</p>
+      <div class="glass-panel">
+        <input id="name-input" placeholder="Enter your name" maxlength="15">
+        <div class="btn-group">
+          <button id="create-btn">🎮 Create Room</button>
+          <button id="show-join-btn">🚪 Join Room</button>
+        </div>
+        <div id="join-section" style="display:none">
+          <input id="code-input" placeholder="Enter room code" maxlength="6">
+          <button id="join-btn">Join →</button>
+        </div>
+      </div>
+      <p id="error-msg" class="error"></p>
+    </div>
+
+    <!-- Waiting Room -->
+    <div id="waiting" class="screen">
+      <h2>Waiting Room</h2>
+      <div class="room-code-display">
+        <span id="room-code"></span>
+        <button id="copy-code-btn" class="copy-btn" title="Copy code">📋</button>
+      </div>
+      <p id="copy-msg" class="hint" style="margin-top:0.3rem"></p>
+      <div class="glass-panel">
+        <h3>Players Joined</h3>
+        <ul id="player-list"></ul>
+      </div>
+      <button id="start-btn" style="display:none">🚀 Start Game</button>
+      <p class="hint">Share the room code with your friends!</p>
+    </div>
+
+    <!-- Topic Selection -->
+    <div id="topic-screen" class="screen">
+      <h2>🎯 Pick a Topic</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:1rem">Choose wisely — this decides the round!</p>
+      <div id="topic-list"></div>
+    </div>
+
+    <!-- Card + Clue Screen -->
+    <div id="card-screen" class="screen">
+      <div id="card" class="card">
+        <p id="card-topic"></p>
+        <h2 id="card-content"></h2>
+      </div>
+      <div id="clue-section" class="glass-panel">
+        <h3>✍️ Write your clue</h3>
+        <input id="clue-input" placeholder="Describe the item without giving it away..." maxlength="100">
+        <button id="clue-btn">Submit Clue</button>
+        <p id="clue-status" class="hint"></p>
+        <div class="progress-bar"><div id="clue-progress" class="progress-bar-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Voting Screen -->
+    <div id="vote-screen" class="screen">
+      <h2>🔍 Analyze the Clues</h2>
+      <div class="glass-panel">
+        <ul id="clue-list"></ul>
+      </div>
+      <h3>Who do you think is the imposter?</h3>
+      <div id="vote-list"></div>
+      <p id="vote-status" class="hint"></p>
+      <div class="progress-bar"><div id="vote-progress" class="progress-bar-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+      <div class="glass-panel">
+        <h2 id="result-title"></h2>
+        <p id="result-detail"></p>
+        <ul id="vote-tally"></ul>
+      </div>
+      <button id="reset-btn">🔄 Play Again</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
